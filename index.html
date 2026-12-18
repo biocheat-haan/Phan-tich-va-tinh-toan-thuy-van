@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn thi Vấn đáp — Phân tích Thủy văn (HMO3501)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous" onload="if(window.onKatexLoaded){window.onKatexLoaded();}"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M2 14c2.2-2.8 4.4-2.8 6.6 0s4.4 2.8 6.6 0 4.4-2.8 6.8 0" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M2 19c2.2-2.2 4.4-2.2 6.6 0s4.4 2.2 6.6 0 4.4-2.2 6.8 0" stroke="#ccfbf1" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M12 3.2C9.6 6.4 8 8.3 8 10a4 4 0 0 0 8 0c0-1.7-1.6-3.6-4-6.8Z" fill="#fff"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">Phân tích Thủy văn</div>
+          <div class="brand-sub">HMO3501 · Ôn thi Vấn đáp</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-view="dashboard" type="button">
+          <span class="nav-ico" aria-hidden="true">🏠</span>
+          <span class="nav-label">Tổng quan</span>
+        </button>
+        <button class="nav-btn" data-view="theory" type="button">
+          <span class="nav-ico" aria-hidden="true">📘</span>
+          <span class="nav-label">Lý thuyết &amp; Flashcard</span>
+          <span class="nav-badge" id="nb-theory">0/35</span>
+        </button>
+        <button class="nav-btn" data-view="excel" type="button">
+          <span class="nav-ico" aria-hidden="true">📊</span>
+          <span class="nav-label">Bảo vệ bài tập Excel</span>
+          <span class="nav-badge">5 file</span>
+        </button>
+        <button class="nav-btn" data-view="charts" type="button">
+          <span class="nav-ico" aria-hidden="true">🗺️</span>
+          <span class="nav-label">Bản đồ Ch9 &amp; Soi lỗi</span>
+          <span class="nav-badge" id="nb-charts">0/12</span>
+        </button>
+        <button class="nav-btn" data-view="lab" type="button">
+          <span class="nav-ico" aria-hidden="true">🧪</span>
+          <span class="nav-label">Phòng lab Trực quan</span>
+          <span class="nav-badge">5 lab</span>
+        </button>
+        <button class="nav-btn" data-view="exam" type="button">
+          <span class="nav-ico" aria-hidden="true">🎯</span>
+          <span class="nav-label">Thi thử Vấn đáp</span>
+          <span class="nav-badge" id="nb-exam">0 lượt</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sf-row">
+          <span>Tiến độ lý thuyết</span>
+          <strong id="sf-pct">0%</strong>
+        </div>
+        <div class="sf-bar">
+          <div class="sf-bar-fill" id="sf-bar-fill" style="width:0%"></div>
+        </div>
+        <div class="sf-meta">
+          <span id="math-status" class="math-dot" title="Tự động chuyển sang KaTeX khi có mạng; offline vẫn hiển thị công thức bằng HTML">Toán: Offline</span>
+          <button type="button" id="btn-reset-progress" class="link-reset">Xóa tiến độ</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-wrap">
+      <header class="mobile-topbar">
+        <button type="button" id="btn-menu" class="menu-btn" aria-label="Mở menu">☰</button>
+        <strong>Ôn thi Phân tích Thủy văn</strong>
+        <button type="button" id="btn-quick-exam-mobile" class="btn btn-primary btn-sm">Bốc đề</button>
+      </header>
+      <main id="app-main" tabindex="-1">
+        <div class="card" style="text-align:center;padding:40px 20px;">
+          <p>Đang tải dữ liệu ôn thi...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem phóng to hình ảnh">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Đóng">×</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox-caption"></div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/data_theory_raw.js"></script>
+  <script src="js/data_theory_extra.js"></script>
+  <script src="js/data_excel.js"></script>
+  <script src="js/data_charts.js"></script>
+  <script src="js/math_md.js"></script>
+  <script src="js/map_engine.js"></script>
+  <script src="js/map_cases.js"></script>
+  <script src="js/visualizers.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
